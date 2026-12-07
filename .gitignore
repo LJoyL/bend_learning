@@ -5,3 +5,6 @@
 *.gpu
 a.out
 scratch.bend
+
+# student solutions stay local — never published
+*_sol.bend

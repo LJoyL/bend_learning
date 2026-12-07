@@ -1,6 +1,7 @@
 # Lesson 2 — datatypes: tagged unions (std::variant / sealed interface)
 # New: type X is Data: / is Type:   Name{field: T}   match K{x}:   +field
-# Run: wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend exercises/02_types.bend"
+# Your code goes in: l2_types_sol.bend (not published)
+# Run: wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend exercises/l2_types.bend"
 
 import Base
 
@@ -56,7 +57,7 @@ def describe() -> String:
   show_pair(sorted_pair(9, 4)) # `(lo, hi) = sorted_pair(9, 4)` would be refused
 
 # ======================================================================
-# TASKS
+# TASKS — write your defs in l2_types_sol.bend
 # ======================================================================
 
 # TASK 1 — a domain enum (enums-with-methods are this, exhaustiveness
@@ -83,31 +84,6 @@ def describe() -> String:
 
 # When all tests print their expects: Lesson 3 = quantities.
 
-# ======================================================================
-# YOUR WORK
-# ======================================================================
-
-type Suit is Data:
-  Hearts{}
-  Spades{}
-  Clubs{}
-  Diamonds{}
-
-def suit_symbol(s: Suit) -> String:
-    match s:
-    case Hearts{}:
-        "H"
-    case Spades{}:
-        "S"
-    case Clubs{}:
-        "C"
-    case Diamonds{}:
-        "D"
-
-type SafeDiv is Data:
-    Ok{q: U32}
-    DivZero{}
-
 # --- test harness ---------------------------------------------------------
 # Harness helper (not part of any task)
 
@@ -126,17 +102,12 @@ def main() -> IO(Unit):
     IO.print("tree_sum     = " ++ U32.show(tree_sum(t)))
     IO.print("tree_shape   = " ++ show_tree(t))
     IO.print(describe())
-    IO.print("Symbol of Diamond = " ++ suit_symbol(Diamonds{}))
-    IO.print("Symbol of Hearts = " ++ suit_symbol(Hearts{}))
-    IO.print("Symbol of Clubs = " ++ suit_symbol(Clubs{}))
-    IO.print("Symbol of Spades = " ++ suit_symbol(Spades{}))
-    # --- TASK 2 tests ---
-    #IO.print("safe_div(10, 0) = " ++ show_div(safe_div(10, 0))) # expect: DivZero
-    #IO.print("safe_div(7, 2)  = " ++ show_div(safe_div(7, 2)))  # expect: Ok 3
-    # --- TASK 3 tests: expect 3 / 3 / 7 ---
-    #IO.print("tree_count = " ++ U32.show(tree_count(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))
-    #IO.print("tree_depth = " ++ U32.show(tree_depth(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))
-    #IO.print("tree_max   = " ++ U32.show(tree_max(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))
-    # --- TASK 4 test ---
+    # --- task tests (run l2_types_sol.bend once solved) ---
+    #IO.print("Symbol of Diamonds = " ++ suit_symbol(Diamonds{}))  # expect: D
+    #IO.print("safe_div(10, 0) = " ++ show_div(safe_div(10, 0)))   # expect: DivZero
+    #IO.print("safe_div(7, 2)  = " ++ show_div(safe_div(7, 2)))    # expect: Ok 3
+    #IO.print("tree_count = " ++ U32.show(tree_count(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))  # expect: 3
+    #IO.print("tree_depth = " ++ U32.show(tree_depth(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))  # expect: 3
+    #IO.print("tree_max   = " ++ U32.show(tree_max(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))    # expect: 7
     #IO.print("mirrored   = " ++ show_tree(tree_mirror(Node{Leaf{1}, Node{Leaf{2}, Leaf{3}}})))
     #   expect: mirrored   = (Node (Node Leaf 2 Leaf 3) Leaf 1)

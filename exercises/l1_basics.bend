@@ -1,6 +1,7 @@
 # Lesson 1 — functions, literals, recursion, branching
 # New: full type annotations   (expr : T) math   match 0n / 1n+p   True{}/False{}
-# Run: wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend exercises/01_basics.bend"
+# Your code goes in: l1_basics_sol.bend (not published)
+# Run: wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend exercises/l1_basics.bend"
 
 import Base
 
@@ -38,7 +39,7 @@ def pick(n: Nat) -> String:
   choose(n, "empty", "not empty")
 
 # ======================================================================
-# TASKS
+# TASKS — write your defs in l1_basics_sol.bend
 # ======================================================================
 
 # TASK 1 — x squared, annotated U32 math                                 DONE
@@ -50,30 +51,6 @@ def pick(n: Nat) -> String:
 # TASK 3 — max of two U32s, no Base helpers                              DONE
 #   def my_max(a: U32, b: U32) -> U32                       # my_max(3,9) = 9
 
-# ======================================================================
-# YOUR WORK
-# ======================================================================
-
-def square(+x: U32) -> U32:
-    (x * x : U32)
-
-def fact(+n: Nat) -> Nat:
-    match n:
-    case 0n:
-        1n
-    case 1n+p:
-        (n * fact(p) : Nat) 
-
-def pick_max(a: U32, b: U32, c: Bool) -> U32:
-    match c:
-    case True{}:
-        a
-    case False{}:
-        b
-
-def my_max(+a: U32, +b: U32) -> U32:
-    (pick_max(a, b, (a >= b : U32)))
-
 # --- test harness ---------------------------------------------------------
 
 def main() -> IO(Unit):
@@ -82,6 +59,7 @@ def main() -> IO(Unit):
     IO.print("sum_to(10n) = " ++ Nat.show(sum_to(10n)))
     IO.print("pick(0n)    = " ++ pick(0n))
     IO.print("pick(3n)    = " ++ pick(3n))
-    IO.print("square(7)   = " ++ U32.show(square(7)))
-    IO.print("fact(5n)    = " ++ Nat.show(fact(5n)))
-    IO.print("my_max(3,9) = " ++ U32.show(my_max(3, 9)))
+    # --- task tests (run l1_basics_sol.bend once solved) ---
+    #IO.print("square(7)   = " ++ U32.show(square(7)))      # expect: 49
+    #IO.print("fact(5n)    = " ++ Nat.show(fact(5n)))       # expect: 120
+    #IO.print("my_max(3,9) = " ++ U32.show(my_max(3, 9)))   # expect: 9

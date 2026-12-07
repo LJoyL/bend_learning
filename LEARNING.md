@@ -27,32 +27,34 @@ Without it, `bend file.bend` still checks and runs your code.
 
 ## Learning path
 
-Work through one lesson at a time; each file is a runnable exercise.
+Work through one lesson at a time. Code goes in the matching
+`lN_name_sol.bend`, which is gitignored — only the lesson files are
+published. Each lesson reuses what came before.
 
-1. **Syntax & pure functions** — `exercises/01_basics.bend`
+1. **Syntax & pure functions** — `exercises/l1_basics.bend`
    Typed defs, `match`, operators need `(... : T)` annotation, no if-then-else
    (match on `True{}`/`False{}` instead), recursion with a shrinking first arg.
 
-2. **Datatypes & pattern matching** — `exercises/02_types.bend`
+2. **Datatypes & pattern matching** — `exercises/l2_types.bend`
    `type X is Data:` (copyable) vs `is Type:`, constructor fields, nesting
    patterns.
 
-3. **Linearity / quantities** — `exercises/03_linearity.bend`
+3. **Linearity / quantities** — `exercises/l3_linearity.bend`
    The core mental model: `-x` erased, plain `x` affine (use ≤ 1×), `+x`
    reusable (needs `Data`). Closures are affine. This is the biggest habit
    change coming from other languages.
 
-4. **Lists, arrays, the Base library** — `exercises/04_data.bend`
+4. **Lists, arrays, the Base library** — `exercises/l4_data.bend`
    `[1,2,3]`, `h <> t`, `Array<T>` with in-place `a[i] <- v`, `Map`, `Maybe`,
    `Result`, `T.add/show/read` naming scheme.
 
-5. **IO & monads** — `exercises/05_io.bend`
+5. **IO & monads** — `exercises/l5_io.bend`
    `do IO<Unit>:`, `<-` binds, `IO.print`, files, `IO.fork`/`IO.join`.
 
-6. **Parallelism** — `exercises/06_parallel.bend`
+6. **Parallelism** — `exercises/l6_parallel.bend`
    Balanced split work (`pow2` pattern), `!` for GPU, why balance matters.
 
-7. **Laws & proofs** — `exercises/07_proofs.bend`
+7. **Laws & proofs** — `exercises/l7_proofs.bend`
    `law` + matching `def`, induction with `match`, rewrite with `%e : P`,
    `{==}` for reflexivity, `bend PROOF.bend` as the gate.
 
