@@ -3,7 +3,7 @@
 # regions (markers kept), verifies the stripped file runs in WSL, pushes.
 # Usage:  .\publish.ps1 exercises/l2_types.bend [-Message "..."]
 param(
-  [Parameter(Mandatory)][string[]]$Files,
+  [Parameter(Mandatory, Position=0, ValueFromRemainingArguments)][string[]]$Files,
   [string]$Message = "exercise updates (solutions stripped)"
 )
 $ErrorActionPreference = "Stop"
@@ -25,8 +25,9 @@ foreach ($rel in $Files) {
   # strip WORK and TESTS regions
   $keep = @(); $skip = $false
   foreach ($line in [IO.File]::ReadAllLines($src)) {
-    if ($line -eq '# === WORK BEGIN ===' -or $line -eq '# === TESTS BEGIN ===') { $skip = $true; $keep += $line; continue }
-    if ($line -eq '# === WORK END ==='   -or $line -eq '# === TESTS END ===')   { $skip = $false; $keep += $line; continue }
+    $trim = $line.Trim()
+    if ($trim -eq '# === WORK BEGIN ===' -or $trim -eq '# === TESTS BEGIN ===') { $skip = $true; $keep += $line; continue }
+    if ($trim -eq '# === WORK END ==='   -or $trim -eq '# === TESTS END ===')   { $skip = $false; $keep += $line; continue }
     if (-not $skip) { $keep += $line }
   }
   [IO.File]::WriteAllText($dst, ($keep -join "`n") + "`n")
@@ -35,8 +36,9 @@ foreach ($rel in $Files) {
   $drv  = $dst.Substring(0, 1).ToLower()
   $path = "/mnt/$drv" + ($dst.Substring(2) -replace '\\', '/')
   Write-Host "verifying $rel ..."
-  wsl -e bash -lc "$HOME/.bend/bin/bend '$path'"
-  if ($LASTEXITCODE -ne 0) { throw "stripped $rel does not run — refusing to push" }
+  $cmd = "~/.bend/bin/bend '" + $path + "'"
+  wsl -e bash -lc $cmd
+  if ($LASTEXITCODE -ne 0) { throw "stripped $rel does not run - refusing to push" }
 }
 
 git -C $wt add -- @Files
