@@ -1,0 +1,7 @@
+# build artifacts / scratch
+*.c
+*.js
+*.mjs
+*.gpu
+a.out
+scratch.bend

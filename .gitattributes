@@ -1,0 +1,11 @@
+# Bend files run through WSL — keep LF line endings everywhere
+* text=auto eol=lf
+*.bend text eol=lf
+
+# build artifacts / scratch
+*.c
+*.js
+*.mjs
+*.gpu
+a.out
+scratch.bend
