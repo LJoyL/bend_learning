@@ -27,9 +27,11 @@ Without it, `bend file.bend` still checks and runs your code.
 
 ## Learning path
 
-Work through one lesson at a time. Code goes in the matching
-`lN_name_sol.bend`, which is gitignored — only the lesson files are
-published. Each lesson reuses what came before.
+Work through one lesson at a time, one file per lesson: code goes
+between the `WORK BEGIN/END` markers, test prints between
+`TESTS BEGIN/END`. Those regions stay **uncommitted local changes** —
+`./publish.ps1 exercises/lN_name.bend` is the only way lessons reach
+`main`, and it strips them. Each lesson reuses what came before.
 
 1. **Syntax & pure functions** — `exercises/l1_basics.bend`
    Typed defs, `match`, operators need `(... : T)` annotation, no if-then-else

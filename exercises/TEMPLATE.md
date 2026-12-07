@@ -21,21 +21,22 @@ for the instructor; the student should never need to read this file.
    Never: which `+` is needed, the helper def's name/shape, or a
    pre-explanation of a compiler error the student is about to hit.
 
-4. **Solutions — a separate file, never committed.** Each lesson has
-   `lN_name_sol.bend` which does `import ./lN_name.bend as LN` and holds
-   ALL student code (types, defs, active tests). It is gitignored
-   (`*_sol.bend`); lesson files always ship with zero student code.
-   Lesson files must be importable: module paths can't start with a
-   digit, hence `lN_` filenames. Qualified use in sol files:
-   `L2.Tree`, `L2.Node{...}`, `L2.show_tree(..)` (compiler-verified).
-   Instructor edits never touch sol files at all.
+4. **One file per lesson; solutions stay uncommitted local changes.**
+   Student code goes between `# === WORK BEGIN/END ===`; active task
+   prints between `# === TESTS BEGIN/END ===`. These regions are never
+   committed — `main` is only ever updated via `publish.ps1
+   exercises/lN_name.bend`, which copies the file to a temp worktree of
+   origin/main, strips both regions (markers kept), runs the stripped
+   file through bend in WSL as a gate, and pushes. Solutions cannot
+   reach master by forgetting: the script IS the push path for lessons.
+   Lesson files must stay importable: module paths can't start with a
+   digit, hence `lN_` filenames.
 
-5. **TEST harness — bottom of file.** Active prints for examples only;
-   ALL task tests commented out with expected output inline
-   (`# expect: 7`) — they can't be active in the lesson file since the
-   defs live in the sol file. Grading happens by running/uncommenting in
-   the sol file. Harness helpers (e.g. `show_tree`) are marked "not part
-   of any task" and get used from sol files via the module alias.
+5. **TEST harness — bottom of file.** Example prints active outside any
+   region (they ship). All task prints live inside the TESTS region
+   (local only); expected values are duplicated in the TASKS section so
+   the published file still documents them. Harness helpers (e.g.
+   `show_tree`) are marked "not part of any task".
 
 ## Instructor rules
 
@@ -58,9 +59,9 @@ for the instructor; the student should never need to read this file.
    expected to own that tool by now. New concepts get at most a
    one-line pointer. If a task needs help beyond that, the gap is
    discussed after the attempt, not pre-patched in a comment.
-7. Ship green: run the lesson file (examples only, all task tests
-   commented) AND the current sol file before pushing. Only lesson
-   files, docs, and demos are ever committed.
+7. Ship green: run the working file (with work in place) before
+   publishing; `publish.ps1` independently gates on the stripped file.
+   Only lessons, docs, and demos ever reach `main`.
 
 ## Style notes (observed, compiler-tested)
 
