@@ -66,8 +66,6 @@ def pick(n: Nat) -> String:
 # def square(x: U32) -> U32:
 #   ???
 
-def square(+x: U32) -> U32:
-    (x * x : U32)
 
 # TASK 2 — factorial on Nat.
 #   fact(0n) is 1n;  fact(1n+p) is n * fact(p).
@@ -75,13 +73,6 @@ def square(+x: U32) -> U32:
 #   so look at how sum_to above declares its parameter.
 # def fact(n: Nat) -> Nat:
 #   ???
-
-def fact(+n: Nat) -> Nat:
-    match n:
-    case 0n:
-        1n
-    case 1n+p:
-        (n * fact(p) : Nat) 
 
 # TASK 3 — max of two U32s WITHOUT any comparison helper from Base.
 #   Hint 1: `(a >= b : U32)` computes a Bool, but you can't `match` on a
@@ -94,15 +85,6 @@ def fact(+n: Nat) -> Nat:
 # def my_max(a: U32, b: U32) -> U32:
 #   ???
 
-def pick_max(a: U32, b: U32, c: Bool) -> U32:
-    match c:
-    case True{}:
-        a
-    case False{}:
-        b
-
-def my_max(+a: U32, +b: U32) -> U32:
-    (pick_max(a, b, (a >= b : U32)))
 
 # When all three print correct values, you've got the core loop of
 # everyday Bend. Next lesson: your own datatypes (02_types.bend).
@@ -113,6 +95,6 @@ def main() -> IO(Unit):
     IO.print("sum_to(10n) = " ++ Nat.show(sum_to(10n)))
     IO.print("pick(0n)    = " ++ pick(0n))
     IO.print("pick(3n)    = " ++ pick(3n))
-    IO.print("square(7)   = " ++ U32.show(square(7)))
-    IO.print("fact(5n)    = " ++ Nat.show(fact(5n)))
-    IO.print("my_max(3,9) = " ++ U32.show(my_max(3, 9)))
+    #IO.print("square(7)   = " ++ U32.show(square(7)))
+    #IO.print("fact(5n)    = " ++ Nat.show(fact(5n)))
+    #IO.print("my_max(3,9) = " ++ U32.show(my_max(3, 9)))
