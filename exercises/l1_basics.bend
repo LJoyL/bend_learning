@@ -51,11 +51,6 @@ def pick(n: Nat) -> String:
 # TASK 3 — max of two U32s, no Base helpers                              DONE
 #   def my_max(a: U32, b: U32) -> U32                       # my_max(3,9) = 9
 
-# ======================================================================
-# YOUR WORK
-# ======================================================================
-# === WORK BEGIN ===
-# === WORK END ===
 
 # --- test harness ---------------------------------------------------------
 
@@ -66,4 +61,7 @@ def main() -> IO(Unit):
     IO.print("pick(0n)    = " ++ pick(0n))
     IO.print("pick(3n)    = " ++ pick(3n))
     # === TESTS BEGIN ===
+    #IO.print("square(7)   = " ++ U32.show(square(7)))      # expect: 49
+    #IO.print("fact(5n)    = " ++ Nat.show(fact(5n)))       # expect: 120
+    #IO.print("my_max(3,9) = " ++ U32.show(my_max(3, 9)))   # expect: 9
     # === TESTS END ===
