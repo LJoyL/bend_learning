@@ -88,28 +88,6 @@ def describe() -> String:
 # YOUR WORK
 # ======================================================================
 # === WORK BEGIN ===
-
-type Suit is Data:
-  Hearts{}
-  Spades{}
-  Clubs{}
-  Diamonds{}
-
-def suit_symbol(s: Suit) -> String:
-    match s:
-    case Hearts{}:
-        "H"
-    case Spades{}:
-        "S"
-    case Clubs{}:
-        "C"
-    case Diamonds{}:
-        "D"
-
-type SafeDiv is Data:
-    Ok{q: U32}
-    DivZero{}
-
 # === WORK END ===
 
 # --- test harness ---------------------------------------------------------
@@ -131,11 +109,4 @@ def main() -> IO(Unit):
     IO.print("tree_shape   = " ++ show_tree(t))
     IO.print(describe())
     # === TESTS BEGIN ===
-    IO.print("Diamond Hearts Clubs Spades = " ++ suit_symbol(Diamonds{}) ++ suit_symbol(Hearts{}) ++ suit_symbol(Clubs{}) ++ suit_symbol(Spades{}))  # expect: DHCS
-    #IO.print("safe_div(10, 0) = " ++ show_div(safe_div(10, 0))) # expect: DivZero
-    #IO.print("safe_div(7, 2)  = " ++ show_div(safe_div(7, 2)))  # expect: Ok 3
-    #IO.print("tree_count = " ++ U32.show(tree_count(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))  # expect: 3
-    #IO.print("tree_depth = " ++ U32.show(tree_depth(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))  # expect: 3
-    #IO.print("tree_max   = " ++ U32.show(tree_max(Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}})))    # expect: 7
-    #IO.print("mirrored   = " ++ show_tree(tree_mirror(Node{Leaf{1}, Node{Leaf{2}, Leaf{3}}})))
     # === TESTS END ===
