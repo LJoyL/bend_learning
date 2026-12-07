@@ -62,6 +62,10 @@ for the instructor; the student should never need to read this file.
 7. Ship green: run the working file (with work in place) before
    publishing; `publish.ps1` independently gates on the stripped file.
    Only lessons, docs, and demos ever reach `main`.
+8. **NEVER `git add`/`git add -u` exercises** — instructor commit rules
+   apply to docs and scripts only; lesson files reach `main` exclusively
+   through `publish.ps1`. (This rule exists because `git add -u` once
+   pushed live solutions to main.)
 
 ## Style notes (observed, compiler-tested)
 
