@@ -44,27 +44,39 @@ def keep_first(a: U32, b: U32) -> U32:
 # ======================================================================
 # TASKS
 # ======================================================================
+# Your turn. Uncomment each skeleton, fill the ???, re-run. Test prints
+# at the bottom show the expected values once your defs exist.
 
-# TASK 1 — def compose(f: U32 -> U32, g: U32 -> U32, x: U32) -> U32 = f(g(x))
-#   compose(x => (x + 2 : U32), x => (x * 3 : U32), 1)   # expect: 5
-#   Then write twice(f: U32 -> U32, x: U32) -> U32 = f(f(x)); when it's
-#   refused, say why in a comment, and add a compiling variant that
-#   calls two top-level defs instead.
+# TASK 1 — compose: use g once, then f once, like pipes.
+#   Expect: compose(x => (x + 2 : U32), x => (x * 3 : U32), 1) is 5
+# def compose(f: U32 -> U32, g: U32 -> U32, x: U32) -> U32:
+#   ???
+#   Then write twice(f: U32 -> U32, x: U32) -> U32 = f(f(x)). It should
+#   be refused: answer in a comment what blocks it, and add a version
+#   that compiles using top-level defs.
 
-# TASK 2 — def cube(x: U32) -> U32, with the parameter quantity LOCKED
-#   (no + on x).                                          # cube(3) = 27
+# TASK 2 — cube. Constraint: the parameter quantity is LOCKED, no + on x.
+#   Expect: cube(3) is 27
+# def cube(x: U32) -> U32:
+#   ???
 
-# TASK 3 — prove + demands Data. Write:
-#   type Token is Type:  T{n: U32}
-#   def make_token(n: U32) -> Token
-#   def token_value(t: Token) -> U32
-#   Then write use_twice(+t: Token) -> U32 = t + t in spirit; quote the
-#   compiler's refusal in a comment.
+# TASK 3 — prove that + demands Data. Write these three; then write a
+#   fourth def that uses `+t: Token` twice and quote the refusal in a
+#   comment.
+# type Token is Type:
+#   T{n: U32}
+# def make_token(n: U32) -> Token:
+#   ???
+# def token_value(t: Token) -> U32:
+#   ???
 
-# TASK 4 — reuse L2: def tree_info(t: L2.Tree) -> String, built from
-#   L2.tree_sum(t) and L2.show_tree(t) of the SAME tree; report which
-#   quantity the parameter ends up needing, and why.
-#   # expect: sum=6 shape=(Node Leaf 1 (Node Leaf 2 Leaf 3))
+# TASK 4 — reuse L2: build a string from L2.tree_sum(t) and
+#   L2.show_tree(t) of the SAME tree. Report which quantity the
+#   parameter ends up needing, and why.
+#   Expect on Node{Leaf{1}, Node{Leaf{2}, Leaf{3}}}:
+#     sum=6 shape=(Node Leaf 1 (Node Leaf 2 Leaf 3))
+# def tree_info(t: L2.Tree) -> String:
+#   ???
 
 # When all tests print their expects: Lesson 4 = arrays & the Base library.
 

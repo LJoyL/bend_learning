@@ -1,7 +1,7 @@
 # Bend exercise file format
 
-Applies to `exercises/lN_*.bend` (+ gitignored `lN_*_sol.bend`). Written
-for the instructor; the student should never need to read this file.
+Applies to `exercises/lN_*.bend`. Written for the instructor; the
+student should never need to read this file.
 
 ## Structure (5 sections, in order)
 
@@ -13,20 +13,28 @@ for the instructor; the student should never need to read this file.
    twice`). Every rule a task needs must be *demonstrated* here, never
    merely described.
 
-3. **Tasks — ≤ 5 lines each**, under a header naming the sol file
-   ("write your defs in lN_name_sol.bend"). Per task:
-   what (1 line) → why it matters (1 line, about Bend/craft, never about
-   the pedagogy) → locked signature(s) → expected behavior → optional
-   1-line hint (a pointer, never a skeleton).
-   Never: which `+` is needed, the helper def's name/shape, or a
-   pre-explanation of a compiler error the student is about to hit.
+3. **Tasks — one section, skeletons not prose specs.**
+   - Section opens with the ritual, 1-2 lines: what to do physically
+     ("uncomment each def, fill ???, re-run; tests at the bottom print
+     the expects").
+   - Each pending task: one plain spec sentence + one concrete example
+     (`# safe_div(7, 2) carries 3`) + at most one plain "why" sentence —
+     never poetic compression; spec lines are sentences, not essays.
+   - Requested functions ship as COMMENTED SKELETONS with `???` holes:
+     `# def cube(x: U32) -> U32:` / `#   ???`. Never a skeleton (or
+     even a name) for a helper the student must invent — that is the
+     actual spoiler class. DONE tasks keep a signature line only, no
+     skeleton (uncommenting would duplicate the def).
+   - Hints decay: concepts already demonstrated get none; when a hint
+     is needed for a new concept, point at the example that shows it
+     ("see Example 2"), never describe the technique.
 
 4. **One file per lesson; student code is uncommitted local change.**
-   No special sections or markers — the student writes defs inline
-   (typically under the matching task) and uncomments task tests. The
-   lesson file is committed exactly ONCE, at creation, containing zero
-   student code; from then on it is never committed again. `git add` a
-   lesson file only at that creation moment.
+   No special sections or markers — the student uncomments task
+   skeletons in place and fills the `???`. The lesson file is committed
+   exactly ONCE, at creation, containing zero student code; from then on
+   it is never committed again. `git add` a lesson file only at that
+   creation moment.
    Lesson files must stay importable: module paths can't start with a
    digit, hence `lN_` filenames.
 
@@ -48,8 +56,8 @@ for the instructor; the student should never need to read this file.
    deleted.
 3. One new concept per lesson; everything else is old code doing new work.
 4. **Reuse ≥ 1 concept from every earlier lesson in each new lesson**
-   (spaced repetition) — ideally in a task the student must solve. Sol
-   files can `import` past lessons directly (`lN_` names are importable).
+   (spaced repetition) — ideally in a task the student must solve.
+   Lessons `import` past lessons directly (`lN_` names are importable).
 5. Difficulty lives in the spec, not the prose: terse task, locked
    signature, exact expected output.
 6. **Hints decay.** A concept already demonstrated in the examples or

@@ -34,11 +34,11 @@ Without it, `bend file.bend` still checks and runs your code.
 
 ## Learning path
 
-Work through one lesson at a time, one file per lesson: write your defs
-where they fit (typically under the matching task) and uncomment test
-prints as you go. Your code stays **local** — the repo carries the
-pristine lessons, committed once before you start. Each lesson reuses
-what came before.
+Work through one lesson at a time, one file per lesson: uncomment each
+task skeleton, fill the `???`, re-run, then uncomment the test prints
+to check against the expected values. Your code stays **local** — the
+repo carries the pristine lessons, committed once before you start.
+Each lesson reuses what came before.
 
 1. **Syntax & pure functions** — `exercises/l1_basics.bend`
    Typed defs, `match`, operators need `(... : T)` annotation, no if-then-else
