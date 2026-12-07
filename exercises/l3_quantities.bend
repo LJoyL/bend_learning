@@ -42,7 +42,7 @@ def keep_first(a: U32, b: U32) -> U32:
   a                             # b unused: dropping is always free
 
 # ======================================================================
-# TASKS — work between WORK BEGIN/END below
+# TASKS
 # ======================================================================
 
 # TASK 1 — def compose(f: U32 -> U32, g: U32 -> U32, x: U32) -> U32 = f(g(x))
@@ -67,13 +67,6 @@ def keep_first(a: U32, b: U32) -> U32:
 #   # expect: sum=6 shape=(Node Leaf 1 (Node Leaf 2 Leaf 3))
 
 # When all tests print their expects: Lesson 4 = arrays & the Base library.
-
-# ======================================================================
-# YOUR WORK
-# ======================================================================
-# === WORK BEGIN ===
-
-# === WORK END ===
 
 # --- test harness ---------------------------------------------------------
 

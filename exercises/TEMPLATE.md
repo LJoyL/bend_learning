@@ -21,20 +21,19 @@ for the instructor; the student should never need to read this file.
    Never: which `+` is needed, the helper def's name/shape, or a
    pre-explanation of a compiler error the student is about to hit.
 
-4. **One file per lesson; solutions stay uncommitted local changes.**
-   Student code goes between `# === WORK BEGIN/END ===`; active task
-   prints between `# === TESTS BEGIN/END ===`. The lesson file is
-   committed exactly ONCE, at creation, with both regions empty; from
-   then on it is never committed again — any edit that fills WORK would
-   also commit the solution. `git add` exercises only in that
-   creation moment (or when touching a fresh lesson not yet published).
+4. **One file per lesson; student code is uncommitted local change.**
+   No special sections or markers — the student writes defs inline
+   (typically under the matching task) and uncomments task tests. The
+   lesson file is committed exactly ONCE, at creation, containing zero
+   student code; from then on it is never committed again. `git add` a
+   lesson file only at that creation moment.
    Lesson files must stay importable: module paths can't start with a
    digit, hence `lN_` filenames.
 
-5. **TEST harness — bottom of file.** Example prints active outside any
-   region (they ship). All task prints live inside the TESTS region
-   (local only); expected values are duplicated in the TASKS section so
-   the published file still documents them. Harness helpers (e.g.
+5. **TEST harness — bottom of file.** Example prints active (they ship).
+   Task test prints ship commented, with expected values inline
+   (`# expect: 7`) inside a `# === TESTS BEGIN/END ===` block; the
+   student uncomments as defs start existing. Harness helpers (e.g.
    `show_tree`) are marked "not part of any task".
 
 ## Instructor rules
@@ -58,11 +57,11 @@ for the instructor; the student should never need to read this file.
    expected to own that tool by now. New concepts get at most a
    one-line pointer. If a task needs help beyond that, the gap is
    discussed after the attempt, not pre-patched in a comment.
-7. Ship green: run the file with empty WORK/TESTS regions before the
-   one-time commit. Only lessons (fresh), docs, and demos reach `main`.
-8. **NEVER commit a lesson file whose WORK/TESTS regions contain
-   work** — that pushes live solutions (this happened once via a
-   `git add -u`; lessons 1-2 were retro-stripped to fix it).
+7. Ship green: run the file (student-code-free) before the one-time
+   commit. Only fresh lessons, docs, and demos reach `main`.
+8. **NEVER commit a lesson file that already contains student work** —
+   that pushes live solutions (it happened once via a `git add -u`;
+   lessons 1-2 were retro-stripped to fix it).
 
 ## Style notes (observed, compiler-tested)
 
