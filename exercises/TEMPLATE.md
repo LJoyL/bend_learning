@@ -23,12 +23,11 @@ for the instructor; the student should never need to read this file.
 
 4. **One file per lesson; solutions stay uncommitted local changes.**
    Student code goes between `# === WORK BEGIN/END ===`; active task
-   prints between `# === TESTS BEGIN/END ===`. These regions are never
-   committed — `main` is only ever updated via `publish.ps1
-   exercises/lN_name.bend`, which copies the file to a temp worktree of
-   origin/main, strips both regions (markers kept), runs the stripped
-   file through bend in WSL as a gate, and pushes. Solutions cannot
-   reach master by forgetting: the script IS the push path for lessons.
+   prints between `# === TESTS BEGIN/END ===`. The lesson file is
+   committed exactly ONCE, at creation, with both regions empty; from
+   then on it is never committed again — any edit that fills WORK would
+   also commit the solution. `git add` exercises only in that
+   creation moment (or when touching a fresh lesson not yet published).
    Lesson files must stay importable: module paths can't start with a
    digit, hence `lN_` filenames.
 
@@ -59,13 +58,11 @@ for the instructor; the student should never need to read this file.
    expected to own that tool by now. New concepts get at most a
    one-line pointer. If a task needs help beyond that, the gap is
    discussed after the attempt, not pre-patched in a comment.
-7. Ship green: run the working file (with work in place) before
-   publishing; `publish.ps1` independently gates on the stripped file.
-   Only lessons, docs, and demos ever reach `main`.
-8. **NEVER `git add`/`git add -u` exercises** — instructor commit rules
-   apply to docs and scripts only; lesson files reach `main` exclusively
-   through `publish.ps1`. (This rule exists because `git add -u` once
-   pushed live solutions to main.)
+7. Ship green: run the file with empty WORK/TESTS regions before the
+   one-time commit. Only lessons (fresh), docs, and demos reach `main`.
+8. **NEVER commit a lesson file whose WORK/TESTS regions contain
+   work** — that pushes live solutions (this happened once via a
+   `git add -u`; lessons 1-2 were retro-stripped to fix it).
 
 ## Style notes (observed, compiler-tested)
 

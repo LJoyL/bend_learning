@@ -29,9 +29,9 @@ Without it, `bend file.bend` still checks and runs your code.
 
 Work through one lesson at a time, one file per lesson: code goes
 between the `WORK BEGIN/END` markers, test prints between
-`TESTS BEGIN/END`. Those regions stay **uncommitted local changes** —
-`./publish.ps1 exercises/lN_name.bend` is the only way lessons reach
-`main`, and it strips them. Each lesson reuses what came before.
+`TESTS BEGIN/END`. Those regions are **local changes only** — the repo
+carries the pristine lessons (committed once, before work starts). Each
+lesson reuses what came before.
 
 1. **Syntax & pure functions** — `exercises/l1_basics.bend`
    Typed defs, `match`, operators need `(... : T)` annotation, no if-then-else
