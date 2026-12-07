@@ -15,12 +15,19 @@ Exercise file conventions (for whoever writes lessons): `exercises/TEMPLATE.md`.
 
 ## Environment
 
-Bend 2 does not run on Windows; it's installed in **WSL (Ubuntu)** at
-`~/.bend/bin/bend` (v2.0.40, PATH already added to `~/.bashrc`).
+Bend 2 does not run natively on Windows; it's installed in **WSL (Ubuntu)** at
+`~/.bend/bin/bend` (PATH already added to `~/.bashrc`).
 
 Run a file from PowerShell:
 
-    wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && bend <file>.bend"
+    wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend <file>.bend"
+
+In VS Code: install the recommended extensions (`.vscode/extensions.json`
+will prompt) — **Bend 2** (`kbrianps.bend2`: highlighting, live
+diagnostics, hover, formatting) and **Remote - WSL** (open the repo inside
+Ubuntu and `bend` runs on PATH directly). `Ctrl+Shift+B` runs the current
+`.bend` file in WSL via the repo's task. Settings keep files LF (required:
+the toolchain lives on the Linux side).
 
 For native binaries you also need clang 14+ in WSL (`sudo apt install clang`).
 Without it, `bend file.bend` still checks and runs your code.

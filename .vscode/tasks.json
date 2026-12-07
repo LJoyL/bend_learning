@@ -1,0 +1,19 @@
+{
+  // Runs the currently open .bend file through bend in WSL.
+  // Ctrl+Shift+B (default build task) or Terminal > Run Task > Bend.
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Bend: run current file",
+      "type": "shell",
+      "command": "wsl.exe",
+      "args": [
+        "-e", "bash", "-lc",
+        "~/.bend/bin/bend \"$(wslpath '${file}')\""
+      ],
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated" },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  // Bend files run through WSL: keep LF endings everywhere
+  "files.eol": "\n",
+  "files.insertFinalNewline": true,
+  "files.trimFinalNewlines": true,
+  "files.trimTrailingWhitespace": false,
+  "[bend2]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  },
+  "[bend]": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true
+  }
+}
