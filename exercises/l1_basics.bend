@@ -39,18 +39,37 @@ def pick(n: Nat) -> String:
   choose(n, "empty", "not empty")
 
 # ======================================================================
-# TASKS
+# Your turn. Write each def below, uncomment it, and re-run the file.
+# Keep main as it is and add new IO.print lines to test yours.
 # ======================================================================
-
-# TASK 1 — x squared, annotated U32 math                                 DONE
-#   def square(x: U32) -> U32                                # square(7) = 49
-
-# TASK 2 — factorial: fact(0n) is 1n; fact(1n+p) is n * fact(p)         DONE
-#   def fact(n: Nat) -> Nat                                # fact(5n) = 120
-
-# TASK 3 — max of two U32s, no Base helpers                              DONE
-#   def my_max(a: U32, b: U32) -> U32                       # my_max(3,9) = 9
-
+ 
+# TASK 1 — square, using U32 arithmetic.
+# def square(x: U32) -> U32:
+#   ???
+ 
+ 
+# TASK 2 — factorial on Nat.
+#   fact(0n) is 1n;  fact(1n+p) is n * fact(p).
+#   Hint: you'll read `n` AND recurse on `p` — that's two uses of `n`,
+#   so look at how sum_to above declares its parameter.
+# def fact(n: Nat) -> Nat:
+#   ???
+ 
+ 
+# TASK 3 — max of two U32s WITHOUT any comparison helper from Base.
+#   Hint 1: `(a >= b : U32)` computes a Bool, but you can't `match` on a
+#   computed value — so write a helper `pick_max(a: U32, b: U32, c: Bool)`
+#   that matches on its own `c` parameter (cases: True{}/False{}), and
+#   call it from my_max.
+#   Hint 2: in my_max, `a` is used twice (in the compare and in the call).
+# def pick_max(a: U32, b: U32, c: Bool) -> U32:
+#   ???
+# def my_max(a: U32, b: U32) -> U32:
+#   ???
+ 
+ 
+# When all three print correct values, you've got the core loop of
+# everyday Bend. Next lesson: your own datatypes (02_types.bend).
 
 # --- test harness ---------------------------------------------------------
 

@@ -1,6 +1,5 @@
 # Lesson 2 — datatypes: tagged unions (std::variant / sealed interface)
 # New: type X is Data: / is Type:   Name{field: T}   match K{x}:   +field
-# Code goes between WORK BEGIN/END; publish.ps1 strips it before pushing to main.
 # Run: wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend && ~/.bend/bin/bend exercises/l2_types.bend"
 
 import Base
@@ -59,27 +58,40 @@ def describe() -> String:
 # ======================================================================
 # TASKS
 # ======================================================================
+# Your turn. Uncomment each skeleton, fill the ???, re-run. Test prints
+# at the bottom show the expected values once your defs exist.
 
 # TASK 1 — a domain enum (enums-with-methods are this, exhaustiveness
-#   compiler-checked)                                             DONE
+#   compiler-checked
 #   type Suit is Data:  Hearts{} Spades{} Clubs{} Diamonds{}
 #   def suit_symbol(s: Suit) -> String                  # "H" "S" "C" "D"
 
-# TASK 2 — total division. Bend errors are values, not exceptions;
-#   Base's Maybe/Result are exactly this shape, generalized.
+# TASK 2 — division that can fail. Bend has no exceptions: the failure
+#   must be part of the return value. (Base's Maybe/Result are exactly
+#   this shape, generalized.)
 #   type SafeDiv is Data:  Ok{q: U32}  DivZero{}
-#   def safe_div(a: U32, b: U32) -> SafeDiv
-#   def show_div(d: SafeDiv) -> String                  # "Ok 5", "DivZero"
-#   safe_div(10, 0) is DivZero{};  safe_div(7, 2) carries 3
+#   Expect: safe_div(10, 0) is DivZero{}; safe_div(7, 2) carries 3
+# def safe_div(a: U32, b: U32) -> SafeDiv:
+#   ???
+# def show_div(d: SafeDiv) -> String:        # expect: "Ok 5", "DivZero"
+#   ???
 
-# TASK 3 — folds over Tree (JSON, filesystems, syntax: all trees)
-#   def tree_count(t: Tree) -> U32      # number of leaves
-#   def tree_depth(t: Tree) -> U32      # leaf: 1; node: 1 + deeper side
-#   def tree_max(t: Tree) -> U32        # largest leaf value
+# TASK 3 — folds over Tree. Filesystems, JSON, syntax: all trees, and
+#   nearly all code over trees has this shape: match the node, recurse
+#   into the children, combine the answers.
+#   Expect on Node{Leaf{7}, Node{Leaf{2}, Leaf{5}}}:  3 leaves, depth 3, max 7
+# def tree_count(t: Tree) -> U32:            # number of leaves
+#   ???
+# def tree_depth(t: Tree) -> U32:            # leaf: 1; node: 1 + deeper side
+#   ???
+# def tree_max(t: Tree) -> U32:              # largest leaf value
+#   ???
 
-# TASK 4 — rebuild instead of fold: consume the parts, emit a new tree
-#   def tree_mirror(t: Tree) -> Tree    # swap l/r at every node
-#   comment your verdict: does the parameter need +?
+# TASK 4 — rebuild instead of fold: consume the tree, emit a new one
+#   with l/r swapped at every node.
+# def tree_mirror(t: Tree) -> Tree:
+#   ???
+#   Then answer in a comment: does the parameter need +?
 #   (one day you'll prove mirror(mirror(t)) == t — keep it provable)
 
 # When all tests print their expects: Lesson 3 = quantities.
