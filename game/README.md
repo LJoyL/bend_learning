@@ -1,51 +1,85 @@
 # Capstone: Breakout
 
-The finish line of the curriculum. Each milestone must run before the
-next starts. Design rule learned in the lessons: the game is **pure
-folds and datatypes first**, IO/window last.
+The finish line of the curriculum. Built and verified — what remains for
+you is to *play* it (needs clang, see "Run it") and to extend M5.
 
-## State model (sketch — you refine it)
+## Files
+
+| file | what | gate |
+|---|---|---|
+| `breakout.bend` | pure core (`step`), events (`tick`), quadtree render (`view`) | `bend breakout.bend` → ALL PROOFS CHECK (it just type-checks: no main) |
+| `test.bend` | 11 behavior checks, M1–M3 | every printed line matches its comment |
+| `LAWS.bend` | the spec, 5 laws (human-owned) | — |
+| `PROOF.bend` | the proofs | `bend PROOF.bend` → ALL PROOFS CHECK |
+| `main.bend` | the window (`App.run`) | see "Run it" |
+
+## The state, and why it looks like this
 
 ```
 type Game is Data:
-  Play{ball: Ball, paddle: Paddle, bricks: Array<U32>, score: U32, lives: U32}
+  Play{bx, by, dx, dy, px, left, right, mask, score, lives}   # all U32/Bool
   Won{score: U32}
-  Lost{score: U32}
+  Defeat{score: U32}
 ```
 
-- Bricks: `Array<U32>`, 0 = alive, 1 = destroyed (an int array because
-  that's what the in-place sugar serves).
-- `step : Game -> Input -> Game` — the whole game logic, pure. Bounce,
-  paddle move, brick hit, win/lose transitions.
-- `view : Game -> Image` — pure render (`Pix`/`Qua` quadtrees).
+Two findings decided the shape (the compiler overruled the plan in
+`game/README`'s first draft):
 
-## Milestones
+- **`Data` cannot hold `Array` or `List` fields** — both are `is Type:`/
+  `Kind`, and a Data field must be Data. And `view: S -> S & Image` needs
+  a *copyable* state (`+g2 = g`). So a game that wants proofs must be
+  all-scalar — which is why the official pong demo is all scalars too.
+- Hence **bricks = one `U32` bitmask**: bit `row*8+col` set = brick alive,
+  all 32 alive = `4294967295`. Destroying = `and` with the complement bit.
+  Win check = `mask == 0`. Score = +1 per cleared bit. All of it is plain
+  arithmetic, so the laws below normalize to reflexivity.
 
-- **M1 — pure core, terminal-testable.** Types + `step` + brick folds
-  (`alive_count`, `any_alive`). Tests are plain defs printing values.
-  No IO at all. (Lessons 1-4.)
-- **M2 — alive.** `App.run` window, pointer `Event` moves the paddle,
-  ball bounces at frame rate. (`tick` returns `Maybe` — `None` quits.)
-  (Lesson 6.)
-- **M3 — meaningful.** Score from a fold over bricks, win when all
-  destroyed, lose on lives = 0 — transitions produce `Won`/`Lost`,
-  never a "game over" flag. Rendering shows score/lives. (Lesson 4/5.)
-- **M4 — proven.** `game/LAWS.bend` + `game/PROOF.bend`, gate:
-  `bend PROOF.bend --verdict` prints `ALL PROOFS CHECK`. Candidate
-  laws (pick ~3):
-  1. score never decreases:  `score(step(g, i)) >= score(g)`
-  2. destroyed stays destroyed: hit brick `i` twice, still destroyed
-  3. ball stays in the arena: after `step`, position within bounds
-  4. `Won` is unreachable in 0 steps from `start` (the "you can't win
-     instantly" law from the official demo video)
-  (Lesson 7.)
-- **M5 — flex (optional).** Parallel score/brick fold via `a b = f(x) g(y)`
-  and `!`; `Audio` on brick hits; then try the wrap-edges easter egg and
-  watch M4's prover REFUSE it — the whole thesis of the language in one
-  evening.
+Layout: 512×512, ball 8×8 at 3 px/frame, paddle 72×8 at y=480 moving
+8 px/frame, 8×4 bricks of 64×16 in the band y∈[48,112), 3 lives.
+`dx`/`dy` are `Bool` directions; `step` clamps positions before
+subtracting so U32 never wraps.
 
-## Reference
+## Laws (M4 — done)
 
-- Official complete example to read at M2: `demos/app_pong_game_2d` in
-  the bend repo (that's the "graduate" reading test).
-- `bend guide` sections: Apps, IO; `bend base` for `Array`/`Maybe`.
+`bend PROOF.bend` proves all five by computation (`{==}`):
+`Won`/`Defeat` are absorbing for every score; one idle frame from the
+start neither wins, breaks a brick, **nor costs a life** — that last one
+caught a real bug (the first `step` decremented lives every frame, and
+the `miss` test alone never would have shown it).
+
+`--verdict` (the Lean kernel second-check) needs `lean` v4.34.0 —
+install elan (`curl https://elan.lean-lang.org/elan-init.sh -sSfL | sh`,
+toolchain `leanprover/lean4:v4.34.0`) to enable it.
+
+## Run it (M2 — the one thing this box can't verify)
+
+The app compiles and starts, then reports `Window.open: no display`:
+bend wants a **native binary from a desktop session**. You need clang
+(19+) in WSL, then:
+
+    sudo apt install clang        # or clang-19 per the bend docs
+    wsl -e bash -lc "cd /mnt/d/Documents/Projects/Bend/game && ~/.bend/bin/bend main.bend -o breakout && ./breakout"
+
+If WSLg still says no display, `wsl --update` + `wsl --shutdown` from
+PowerShell and retry (`echo $DISPLAY` should print `:0`).
+
+## Language rules this project discovered
+
+- defs are checked in file order: a def (or law proof) can only call
+  *already-defined* defs; mutual recursion is impossible — pass the
+  mutated pair as a parameter to the next def instead.
+- destructuring `Play{...} = g` must be exhaustive, and is a `match`:
+  only legal as a parameter (or pattern-chained) scrutinee, first thing
+  in the branch, and a `Game`-typed one needs every case.
+- match only scrutinizes parameters — computed Booleans get passed to a
+  helper def that matches them (the `Pong.pick` idiom, everywhere here).
+- `U32.shln/shrn` take a `Nat` count (`1n`); `U32.to_nat` bridges.
+- constructor names are global: `Lost` was taken by `Event`, renamed
+  `Defeat`.
+
+## M5 (optional, yours)
+
+Parallel `bits`-style folds with `!`, `Audio` on brick hits, angled
+paddle bounces (make `dx` depend on where the ball lands), and a
+wrap-around-edges easter egg — then watch `bend PROOF.bend` **refuse**
+`idle_costs_no_life` variants it violates. That refusal is the thesis.

@@ -92,6 +92,13 @@ not as its own lesson.
 - Numbers are `Nat`, `U32`, `F32` only. No U64/I64/F64.
 - `match` only works on parameters/pattern-bound vars, never computed values —
   pipe the value into a helper def that matches on its parameter.
+- Defs are checked in **file order**: you can only call defs defined above
+  you, so mutual recursion is impossible — order them, or self-recurse.
+- Destructuring (`P{a, b} = v`) is a `match`: it must cover every case,
+  scrutinize a parameter, and be the first statement of its branch.
+- A `Data` type can't hold `Array`/`List` fields (both are `Type`-quantity) —
+  copyable state must be all-scalar. Constructor names are global (`Lost`
+  belongs to `Event`!). `U32.shln/shrn` shift by a `Nat` (`1n`), not a U32.
 - Recursive calls: the shrinking argument must come **first**.
 - No `if`; branch via `match b: case True{}: ... case False{}: ...`.
 - Parallel calls must be roughly equal in cost (fork-join scheduler).
