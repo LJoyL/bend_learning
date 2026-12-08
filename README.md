@@ -6,6 +6,7 @@ syntax, dependent types + proofs, affine values, and CPU/GPU parallelism.
 
 - `LEARNING.md` — setup, learning path, gotchas
 - `exercises/` — lessons: worked examples + tasks, compiler-verified green
+- `game/` — capstone: Breakout, staged milestones ending in proven laws
 - `docs/GUIDE.md` — vendored official guide (also printed by `bend guide`)
 
 Bend 2 doesn't run natively on Windows — this repo is driven from WSL:

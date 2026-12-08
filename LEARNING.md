@@ -48,24 +48,35 @@ Each lesson reuses what came before.
    `type X is Data:` (copyable) vs `is Type:`, constructor fields, nesting
    patterns.
 
-3. **Linearity / quantities** — `exercises/l3_linearity.bend`
+3. **Linearity / quantities** — `exercises/l3_quantities.bend`
    The core mental model: `-x` erased, plain `x` affine (use ≤ 1×), `+x`
    reusable (needs `Data`). Closures are affine. This is the biggest habit
    change coming from other languages.
 
-4. **Lists, arrays, the Base library** — `exercises/l4_data.bend`
-   `[1,2,3]`, `h <> t`, `Array<T>` with in-place `a[i] <- v`, `Map`, `Maybe`,
-   `Result`, `T.add/show/read` naming scheme.
+4. **Arrays & the Base library** — `exercises/l4_data.bend`
+   `Array<T>` as a foldable quadtree (`ALeaf`/`ANode`), in-place
+   `a[i] <- v`, read-pairs `Array<T> & T`, `List` (`Nil`/`Con`),
+   `Maybe`/`Result`, the `T.verb` naming scheme, `bend base`.
 
-5. **IO & monads** — `exercises/l5_io.bend`
-   `do IO<Unit>:`, `<-` binds, `IO.print`, files, `IO.fork`/`IO.join`.
+5. **IO & monads** — `exercises/l5_io.bend` (written after L3/L4 clear)
+   Owning `do` blocks: annotated `<-` binds, `Result`/`Maybe` monad
+   blocks, `IO.time`/`IO.args`; task: text-mode bouncing-ball sim.
 
-6. **Parallelism** — `exercises/l6_parallel.bend`
-   Balanced split work (`pow2` pattern), `!` for GPU, why balance matters.
+6. **The App layer** — `exercises/l6_app.bend` (written after L5)
+   `Image` quadtrees (`Pix`/`Qua`), `Event` → `tick`, `App.run`;
+   task: paddle follows the pointer.
 
-7. **Laws & proofs** — `exercises/l7_proofs.bend`
-   `law` + matching `def`, induction with `match`, rewrite with `%e : P`,
-   `{==}` for reflexivity, `bend PROOF.bend` as the gate.
+7. **Laws & proofs** — `exercises/l7_laws.bend` (written after L6)
+   `law` + matching `def`, induction with `%e : P` rewrites, `{==}`,
+   `?TODO`; `bend PROOF.bend --verdict` as the gate.
+
+## Capstone: Breakout (`game/`)
+
+See `game/README.md` for the staged milestones: pure core (M1) → window
++ input (M2) → score/win/lose (M3) → proven laws in `LAWS.bend`/
+`PROOF.bend` (M4) → optional parallel `!` polish (M5). The curriculum
+exists to make M1–M4 buildable; parallelism is learned inside M5,
+not as its own lesson.
 
 ## Running things
 
